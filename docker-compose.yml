@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5517:5517"
+    volumes:
+      - lfdata:/data
+    restart: unless-stopped
+
+volumes:
+  lfdata:
