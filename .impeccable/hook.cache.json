@@ -1,0 +1,107 @@
+{
+    "version": 1,
+    "sessions": {
+        "68d1c5f0-63bb-425e-ad7e-af02dcefd791": {
+            "updatedAt": 1796790159225,
+            "files": {
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\аяла\\styles.css": {
+                    "editCount": 2,
+                    "findings": [],
+                    "stopBaseline": {
+                        "version": 1,
+                        "engine": "0.1.33",
+                        "counts": {}
+                    },
+                    "cleanAcked": true
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\аяла\\app.js": {
+                    "editCount": 9,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\аяла\\index.html": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\аяла\\match.test.js": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\аяла\\match.js": {
+                    "editCount": 0,
+                    "findings": []
+                }
+            },
+            "footerShown": true
+        },
+        "2afbed4a-31d6-4881-aeac-47b184dc4a99": {
+            "updatedAt": 1796836295582,
+            "files": {
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\index.html": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\styles.css": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\app.js": {
+                    "editCount": 0,
+                    "findings": []
+                }
+            },
+            "footerShown": true
+        },
+        "3eb9efff-d9a4-499d-9205-4116cfe55265": {
+            "updatedAt": 1797009390327,
+            "files": {
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\i18n.js": {
+                    "editCount": 4,
+                    "findings": [],
+                    "stopBaseline": {
+                        "version": 1,
+                        "engine": "0.1.33",
+                        "counts": {}
+                    }
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\styles.css": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\app.js": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\index.html": {
+                    "editCount": 0,
+                    "findings": []
+                }
+            }
+        },
+        "c27bcdd9-00cd-478e-be92-3a5f13bc595d": {
+            "updatedAt": 1797094929424,
+            "files": {
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\i18n.js": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\styles.css": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\app.js": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\index.html": {
+                    "editCount": 0,
+                    "findings": []
+                },
+                "C:\\Users\\Alua\\OneDrive\\Documenti\\Ayala\\Lost & Found\\admin.html": {
+                    "editCount": 1,
+                    "findings": [],
+                    "cleanAcked": true
+                }
+            }
+        }
+    }
+}

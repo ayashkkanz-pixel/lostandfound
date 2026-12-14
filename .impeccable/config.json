@@ -1,0 +1,17 @@
+{
+    "detector": {
+        "ignoreRules": [],
+        "ignoreFiles": [],
+        "ignoreValues": [
+            {
+                "rule": "cream-palette",
+                "value": "*",
+                "files": [
+                    "index.html"
+                ],
+                "createdAt": "2026-12-09T16:55:51.090Z",
+                "reason": "user asked to model the site on their LinguaChat project, whose palette uses bg #f4efe6; beige taken from that reference deliberately"
+            }
+        ]
+    }
+}
