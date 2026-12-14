@@ -78,10 +78,3 @@ The matching algorithm evaluates several characteristics using the following wei
 | Date | 10% | Found date must not be earlier than the lost date; similarity decreases over 30 days |
 
 If a characteristic is missing (for example, the brand is not specified), its weight is excluded from the calculation.
-
-## Current Limitations
-
-- Similarity is calculated in the browser, while the server only sends notifications based on the submitted matching results. Therefore, the similarity percentage in a notification can be manipulated.
-- Photos are compared based on color rather than neural network image recognition. A possible future improvement is to use image embeddings (such as CLIP) on the server.
-- Chat images are protected only by randomly generated URLs. Images can be accessed without an authentication token.
-- Only interface text is translated. Listings, messages, and server-generated notifications remain in the language in which they were originally written.
