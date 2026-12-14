@@ -1,70 +1,87 @@
-# Lost & Found — бюро находок онлайн
+# Lost & Found — Online Lost and Found Platform
 
-Сайт для поиска потерянных вещей: объявления «Потерял / Нашёл», поиск, AI Matching, карта, личный кабинет, чат и админ-панель.
-Данные хранятся в базе SQLite, сервер написан на Python без сторонних библиотек.
+A website for finding lost items and reporting found items. It includes Lost / Found listings, search, AI Matching, an interactive map, user accounts, chat, and an admin panel.
 
-## Запуск через Docker
+Data is stored in an SQLite database, and the server is written in Python without any third-party libraries.
+
+## Running with Docker
 
 ```powershell
 docker compose up -d --build
 ```
 
-Открыть http://localhost:5517. База лежит в томе `lfdata` и переживает перезапуск контейнера.
-Начать с чистой базы: `docker compose down -v`.
+Open http://localhost:5517 in your browser.
 
-## Запуск без Docker
+The database is stored in the `lfdata` volume and persists across container restarts.
+
+To start with a fresh database:
+
+```powershell
+docker compose down -v
+```
+
+## Running without Docker
 
 ```powershell
 python server.py
 ```
 
-Потом открыть http://localhost:5517. При первом запуске рядом создаётся файл базы `lostfound.db` с демо-данными.
-Чтобы начать с чистой базы, остановите сервер и удалите `lostfound.db`.
+Then open http://localhost:5517 in your browser.
 
-Демо-аккаунты:
+On the first launch, a `lostfound.db` database file containing demo data is automatically created in the project directory.
 
-| Роль | Email | Пароль |
+To start with a fresh database, stop the server and delete `lostfound.db`.
+
+## Demo Accounts
+
+| Role | Email | Password |
 |---|---|---|
-| Администратор | `admin@lostfound.kz` | `admin123` |
-| Пользователь | `aigerim@example.kz`, `daniyar@example.kz`, `maria@example.kz` | `demo123` |
+| Administrator | `admin@lostfound.kz` | `admin123` |
+| User | `aigerim@example.kz` | `demo123` |
+| User | `daniyar@example.kz` | `demo123` |
+| User | `maria@example.kz` | `demo123` |
 
-Админ-панель — отдельная страница `/admin` (или `/админ`) со своим входом. Через обычную форму входа на сайте администратор не входит.
+The admin panel is a separate page available at `/admin` (or `/админ`) and has its own login system. Administrators cannot log in through the regular website login form.
 
-Чтобы проверить чат между двумя людьми, войдите под разными аккаунтами в двух вкладках: новые сообщения подтягиваются раз в 5 секунд.
+To test the chat between two users, log in with two different accounts in two separate browser tabs. New messages are automatically retrieved every 5 seconds.
 
-## Файлы
+## Project Files
 
-- `server.py` — сервер, API и база SQLite (таблицы `users`, `sessions`, `items`, `favs`, `chats`, `messages`, `notifs`, `complaints`)
-- `index.html`, `styles.css`, `app.js` — сайт (роутер по `#/...`)
-- `i18n.js` — переводы интерфейса на казахский и английский (язык выбирается в шапке, хранится в браузере)
-- `match.js` — алгоритм AI Matching
-- `seed_photos/` — фото демо-объявлений с Unsplash (бесплатная лицензия), ссылки на оригиналы в `SOURCES.txt`
-- `server_test.py` и `match.test.js` — проверки: `python server_test.py`, `node match.test.js`
+- `server.py` — Server, API, and SQLite database (tables: `users`, `sessions`, `items`, `favs`, `chats`, `messages`, `notifs`, `complaints`).
+- `index.html`, `styles.css`, `app.js` — Website frontend (routing is handled through `#/...`).
+- `i18n.js` — Kazakh and English interface translations. The language can be selected in the header and is stored in the browser.
+- `match.js` — AI Matching algorithm.
+- `seed_photos/` — Demo listing photos from Unsplash (free license). Links to the original sources are available in `SOURCES.txt`.
+- `server_test.py` and `match.test.js` — Tests. Run them using `python server_test.py` and `node match.test.js`.
 
-## Безопасность
+## Security
 
-- Пароли хранятся как PBKDF2-SHA256 с солью, вход по случайному токену сессии.
-- Права проверяет сервер: чужое объявление нельзя удалить, скрывать и блокировать может только админ, чужой диалог закрыт.
-- Загружать можно только JPG и PNG. Файл базы и исходники сервера по HTTP не отдаются.
-- Сервер слушает только `127.0.0.1`. Для доступа из сети нужен хостинг с HTTPS.
+- Passwords are stored using PBKDF2-SHA256 with salt.
+- Authentication uses randomly generated session tokens.
+- Permissions are verified on the server: users cannot delete other people's listings, only administrators can hide listings or block users, and access to other users' private conversations is restricted.
+- Only JPG and PNG files can be uploaded.
+- The database file and server source code are not accessible through HTTP.
+- The server listens only on `127.0.0.1`. Hosting with HTTPS is required for network access.
 
-## Как считается сходство
+## How Item Similarity Is Calculated
 
-| Признак | Вес | Как сравнивается |
-|---|---|---|
-| Фото | 25% | цветовая гистограмма 4×4×4 |
-| Описание | 20% | общие ключевые слова (грубый стемминг) |
-| Категория | 15% | совпадает или нет |
-| Цвет | 10% | совпадает или нет |
-| Бренд | 10% | совпадает или нет |
-| Место | 10% | 100% в той же точке, 0% дальше 8 км |
-| Дата | 10% | находка не раньше потери, спадает за 30 дней |
+The matching algorithm evaluates several characteristics using the following weights:
 
-Если признака нет (например, бренд не указан), его вес не учитывается.
+| Feature | Weight | Comparison Method |
+|---|---:|---|
+| Photo | 25% | 4×4×4 color histogram |
+| Description | 20% | Shared keywords (basic stemming) |
+| Category | 15% | Exact match or no match |
+| Color | 10% | Exact match or no match |
+| Brand | 10% | Exact match or no match |
+| Location | 10% | 100% at the same location, 0% beyond 8 km |
+| Date | 10% | Found date must not be earlier than the lost date; similarity decreases over 30 days |
 
-## Ограничения
+If a characteristic is missing (for example, the brand is not specified), its weight is excluded from the calculation.
 
-- Сходство считает браузер, а сервер только рассылает уведомления по присланному списку. Поэтому процент в уведомлении можно подделать.
-- Фото сравниваются по цвету, а не нейросетью. Следующий шаг: эмбеддинги изображений (например, CLIP) на сервере.
-- Фото в чате защищены только случайной ссылкой: картинки грузятся без токена.
-- Переводятся только тексты интерфейса. Объявления, сообщения и уведомления от сервера остаются на том языке, на котором их написали.
+## Current Limitations
+
+- Similarity is calculated in the browser, while the server only sends notifications based on the submitted matching results. Therefore, the similarity percentage in a notification can be manipulated.
+- Photos are compared based on color rather than neural network image recognition. A possible future improvement is to use image embeddings (such as CLIP) on the server.
+- Chat images are protected only by randomly generated URLs. Images can be accessed without an authentication token.
+- Only interface text is translated. Listings, messages, and server-generated notifications remain in the language in which they were originally written.
