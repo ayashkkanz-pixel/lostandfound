@@ -7,7 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     LF_DB=/data/lostfound.db
 
 WORKDIR /app
-COPY server.py index.html styles.css app.js match.js i18n.js ./
+COPY server.py index.html admin.html styles.css app.js match.js i18n.js icon.png ./
 COPY seed_photos ./seed_photos
 
 VOLUME /data

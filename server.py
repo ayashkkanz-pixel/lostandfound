@@ -17,8 +17,8 @@ from urllib.parse import unquote, urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get('LF_DB', os.path.join(ROOT, 'lostfound.db'))
-STATIC = {'index.html', 'admin.html',
-          'styles.css', 'app.js', 'match.js', 'i18n.js'}
+STATIC = STATIC = {'index.html', 'admin.html',
+                   'styles.css', 'app.js', 'match.js', 'i18n.js', 'icon.png'}
 MAX_BODY = 6 * 1024 * 1024
 PHOTO_RE = re.compile(r'data:image/(jpeg|png);base64,[A-Za-z0-9+/=]+')
 
